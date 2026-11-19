@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="Tiremind/Tiremind.Android/Tiremind.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Tiremind/Tiremind.Browser/Tiremind.Browser.csproj" />
+  <Project Path="Tiremind/Tiremind.Desktop/Tiremind.Desktop.csproj" />
+  <Project Path="Tiremind/Tiremind.iOS/Tiremind.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Tiremind/Tiremind/Tiremind.csproj" />
+</Solution>

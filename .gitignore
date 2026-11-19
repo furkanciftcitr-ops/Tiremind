@@ -1,0 +1,29 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+
+## Build output
+[Bb]in/
+[Oo]bj/
+
+## Rider / ReSharper
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+## Operating system
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+
+## Generated coverage and test results
+coverage/
+TestResults/
