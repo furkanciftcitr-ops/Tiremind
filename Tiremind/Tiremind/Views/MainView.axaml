@@ -6,11 +6,47 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Tiremind.Views.MainView"
              x:DataType="vm:MainViewModel"
-             Background="">
+             Background="#052534">
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
 
+    <Grid ColumnDefinitions="250, *" RowDefinitions="60, *">
+    <!-- Sidebar -->
+    <Border Grid.Column="0" Grid.RowSpan="2" Background="#041E2B">
+        <StackPanel Margin="20" Spacing="15">
+            <TextBlock Text="Tiremine" FontWeight="Bold" FontSize="25" HorizontalAlignment="Center" Foreground="Aquamarine"/>
+            
+        </StackPanel>
+    </Border>
+
+    <!-- Header -->
+    <Border Grid.Column="1" Grid.Row="0" Background="#041E2B" Padding="20,0">
+        <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Right" VerticalAlignment="Center">
+
+            <!-- Benachrichtigungs-Button -->
+            <Button Background="Transparent" BorderThickness="0">
+                <PathIcon Width="20" Height="20" Foreground="Turquoise" Data="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+            </Button>
+
+            <!-- Trennstrich (links von Profil-Button) -->
+            <Border Width="1" Height="28" Background="#0D5270" VerticalAlignment="Center"/>
+
+            <!-- Profil-Button -->
+            <Button Background="Transparent" CornerRadius="20" Padding="8,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="#0D5270">
+                        <TextBlock Text="TM" Foreground="Turquoise" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+
+                    </Border>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Border>
+    
+    <!-- Hauptinhalt -->
+    <ContentControl Grid.Column="1" Grid.Row="1" Margin="20"/>
+</Grid>
 </UserControl>
