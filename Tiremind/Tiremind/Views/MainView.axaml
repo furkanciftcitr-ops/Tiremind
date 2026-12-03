@@ -101,25 +101,27 @@
 
             <Border Grid.Row="1" Background="#182231" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,0,1" Padding="12,0">
                 <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
-                    <Border Grid.Column="0" MaxWidth="330" HorizontalAlignment="Center" Background="#111827" BorderBrush="#257B7B" BorderThickness="1" CornerRadius="6" Padding="10,0">
+                    <Border Grid.Column="0" MaxWidth="330" HorizontalAlignment="Stretch" Margin="0,0,8,0" Background="#111827" BorderBrush="#257B7B" BorderThickness="1" CornerRadius="6" Padding="10,0">
                         <Grid ColumnDefinitions="Auto,*,Auto">
                             <TextBlock Text="⌕" FontSize="21" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                            <TextBox Grid.Column="1" Width="190" BorderThickness="0" Background="Transparent" PlaceholderText="Termine suchen …" VerticalContentAlignment="Center" />
+                            <TextBox Grid.Column="1" MinWidth="0" BorderThickness="0" Background="Transparent" PlaceholderText="Termine suchen …" VerticalContentAlignment="Center" />
                             <Button Grid.Column="2" Content="Suchen" Height="28" Margin="8,0,0,0" Padding="10,0" />
                         </Grid>
                     </Border>
-                    <Button Grid.Column="1" Content="Benachrichtigung" Width="130" Height="32" Margin="8,0,4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Benachrichtigungen" />
+                    <Button Grid.Column="1" Width="34" Height="28" Margin="8,0,4,0" Padding="0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Benachrichtigungen">
+                        <TextBlock Text="🔔︎" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
                     <Button Grid.Column="2" Content="Furkan Çiftçi" Height="32" Margin="4,0,0,0" Padding="10,0" ToolTip.Tip="Profil öffnen" />
                 </Grid>
             </Border>
 
-            <Grid Grid.Row="2" RowDefinitions="58,*" ColumnDefinitions="250,54,*">
+            <Grid Grid.Row="2" RowDefinitions="58,*" ColumnDefinitions="2*,54,7*">
                 <Border Grid.RowSpan="2" Grid.Column="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" Padding="16,12">
                     <StackPanel Spacing="12">
-                        <Button Width="180" Height="36" FontSize="15" Padding="0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-                            <TextBlock Text="Neue Termin +" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Button Height="36" FontSize="15" Padding="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                            <TextBlock Text="Neue Termine" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Button>
-                        <Button Width="180" Height="36" FontSize="15" Padding="0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                        <Button Height="36" FontSize="15" Padding="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
                             <TextBlock Text="Mitgliedern" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Button>
                     </StackPanel>
@@ -172,8 +174,8 @@
                     <TextBlock Grid.Row="12" Text="12 PM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
                 </Grid>
 
-                <ScrollViewer Grid.Row="1" Grid.Column="2" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto">
-                    <Grid Height="650" MinWidth="700" Background="{StaticResource SurfaceBrush}" RowDefinitions="50,50,50,50,50,50,50,50,50,50,50,50,50" ColumnDefinitions="*,*,*,*,*,*,*">
+                <ScrollViewer Grid.Row="1" Grid.Column="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource SurfaceBrush}" RowDefinitions="50,50,50,50,50,50,50,50,50,50,50,50,50" ColumnDefinitions="*,*,*,*,*,*,*">
                         <Border Grid.Column="0" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
                         <Border Grid.Column="1" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
                         <Border Grid.Column="2" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
