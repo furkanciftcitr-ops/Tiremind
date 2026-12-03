@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="34" viewBox="0 0 132 34">
+  <defs>
+	<linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+	  <stop offset="0" stop-color="#27E4E8"/>
+	  <stop offset="1" stop-color="#00A9C0"/>
+	</linearGradient>
+  </defs>
+  <rect x="1" y="7" width="25" height="23" rx="5" fill="url(#logoGradient)"/>
+  <path d="M7 7V3M20 7V3M5 13h17" fill="none" stroke="#0B2634" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="7" y="17" width="4" height="4" rx="1" fill="#0B5262"/>
+  <rect x="14" y="17" width="4" height="4" rx="1" fill="#D7FFFF"/>
+  <rect x="7" y="23" width="4" height="4" rx="1" fill="#0B5262"/>
+  <rect x="14" y="23" width="4" height="4" rx="1" fill="#0B5262"/>
+  <text x="33" y="24" fill="#E6FCFF" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600">Tiremind</text>
+</svg>

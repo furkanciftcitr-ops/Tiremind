@@ -1,0 +1,1 @@
+using Avalonia.Controls; using Avalonia.Interactivity; namespace Tiremind.Views; public partial class CalendarPage : UserControl { public CalendarPage() { InitializeComponent(); } private void BackToMainView_Click(object? sender, RoutedEventArgs e) { if (VisualRoot is Window window) { window.Content = new MainView(); } } }

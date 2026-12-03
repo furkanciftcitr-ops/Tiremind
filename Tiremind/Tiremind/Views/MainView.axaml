@@ -2,51 +2,203 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:Tiremind.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Tiremind.Views.MainView"
-             x:DataType="vm:MainViewModel"
-             Background="#052534">
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#151B27" />
+        <SolidColorBrush x:Key="PanelBrush" Color="#1C2433" />
+        <SolidColorBrush x:Key="GridBrush" Color="#2B3547" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#8D9AAF" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#1AA6A3" />
+        <SolidColorBrush x:Key="EventBrush" Color="#159447" />
+    </UserControl.Resources>
 
-    <Grid ColumnDefinitions="250, *" RowDefinitions="60, *">
-    <!-- Sidebar -->
-    <Border Grid.Column="0" Grid.RowSpan="2" Background="#041E2B">
-        <StackPanel Margin="20" Spacing="15">
-            <TextBlock Text="Tiremine" FontWeight="Bold" FontSize="25" HorizontalAlignment="Center" Foreground="Aquamarine"/>
-            
-        </StackPanel>
-    </Border>
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#183B43" />
+            <Setter Property="Foreground" Value="#D8E0ED" />
+            <Setter Property="BorderBrush" Value="#257B7B" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border x:Name="PART_Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Margin="{TemplateBinding Padding}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style Selector="Button.accent">
+            <Setter Property="Background" Value="#0F766E" />
+            <Setter Property="BorderBrush" Value="#1AA6A3" />
+            <Setter Property="Foreground" Value="#F0FFFE" />
+        </Style>
+        <Style Selector="Button.home">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Width" Value="105" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.home:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="#E6FCFF" />
+            <Setter Property="FontSize" Value="21" />
+        </Style>
+        <Style Selector="Button.home:pointerover /template/ Border#PART_Border">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#2A6266" />
+            <Setter Property="BorderBrush" Value="#3B8888" />
+            <Setter Property="Foreground" Value="#E6FAF8" />
+        </Style>
+        <Style Selector="Button:pointerover /template/ Border#PART_Border">
+            <Setter Property="Background" Value="#2A6266" />
+            <Setter Property="BorderBrush" Value="#3B8888" />
+        </Style>
+        <Style Selector="Button:pointerover /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="#2A6266" />
+            <Setter Property="BorderBrush" Value="#3B8888" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#111827" />
+            <Setter Property="Foreground" Value="#E6EDF7" />
+            <Setter Property="BorderBrush" Value="#354258" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+    </UserControl.Styles>
 
-    <!-- Header -->
-    <Border Grid.Column="1" Grid.Row="0" Background="#041E2B" Padding="20,0">
-        <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <Border Background="{StaticResource SurfaceBrush}">
+        <Grid RowDefinitions="46,48,*">
+            <Border Grid.Row="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                <Grid ColumnDefinitions="Auto,Auto,*" VerticalAlignment="Center">
+                    <Button Grid.Column="0" Classes="home" Click="TiremindHomeButton_Click" HorizontalAlignment="Left">
+                        <TextBlock Text="Tiremind" FontWeight="SemiBold" Foreground="#E6FCFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
+                    <TextBlock Grid.Column="1" Text="Kalender" FontSize="14" Foreground="#D8E0ED" VerticalAlignment="Center" Margin="14,0,0,0" />
+                </Grid>
+            </Border>
 
-            <!-- Benachrichtigungs-Button -->
-            <Button Background="Transparent" BorderThickness="0">
-                <PathIcon Width="20" Height="20" Foreground="Turquoise" Data="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
-            </Button>
-
-            <!-- Trennstrich (links von Profil-Button) -->
-            <Border Width="1" Height="28" Background="#0D5270" VerticalAlignment="Center"/>
-
-            <!-- Profil-Button -->
-            <Button Background="Transparent" CornerRadius="20" Padding="8,4">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Border Width="28" Height="28" CornerRadius="14" Background="#0D5270">
-                        <TextBlock Text="TM" Foreground="Turquoise" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
-
+            <Border Grid.Row="1" Background="#182231" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
+                    <Border Grid.Column="0" MaxWidth="330" HorizontalAlignment="Center" Background="#111827" BorderBrush="#257B7B" BorderThickness="1" CornerRadius="6" Padding="10,0">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <TextBlock Text="⌕" FontSize="21" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBox Grid.Column="1" Width="190" BorderThickness="0" Background="Transparent" PlaceholderText="Termine suchen …" VerticalContentAlignment="Center" />
+                            <Button Grid.Column="2" Content="Suchen" Height="28" Margin="8,0,0,0" Padding="10,0" />
+                        </Grid>
                     </Border>
-                </StackPanel>
-            </Button>
-        </StackPanel>
+                    <Button Grid.Column="1" Content="Benachrichtigung" Width="130" Height="32" Margin="8,0,4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Benachrichtigungen" />
+                    <Button Grid.Column="2" Content="Furkan Çiftçi" Height="32" Margin="4,0,0,0" Padding="10,0" ToolTip.Tip="Profil öffnen" />
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2" RowDefinitions="58,*" ColumnDefinitions="250,54,*">
+                <Border Grid.RowSpan="2" Grid.Column="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" Padding="16,12">
+                    <StackPanel Spacing="12">
+                        <Button Width="180" Height="36" FontSize="15" Padding="0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                            <TextBlock Text="Neue Termin +" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+                        <Button Width="180" Height="36" FontSize="15" Padding="0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                            <TextBlock Text="Mitgliedern" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,1" />
+                <Grid Grid.Row="0" Grid.Column="2" Background="{StaticResource PanelBrush}" ColumnDefinitions="*,*,*,*,*,*,*">
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="MO" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="30" FontSize="18" Foreground="#D8E0ED" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="DI" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="1" FontSize="18" Foreground="#D8E0ED" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="MI" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="2" FontSize="18" Foreground="#D8E0ED" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="DO" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="3" FontSize="18" Foreground="#D8E0ED" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="FR" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="4" FontSize="18" Foreground="#D8E0ED" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="SA" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="5" FontSize="18" Foreground="#D8E0ED" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="SO" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="6" FontSize="18" Foreground="#D8E0ED" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="1" Grid.Column="1" Background="{StaticResource PanelBrush}" RowDefinitions="50,50,50,50,50,50,50,50,50,50,50,50,50" VerticalAlignment="Top">
+                    <TextBlock Grid.Row="0" Text="12 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="1" Text="1 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="2" Text="2 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="3" Text="3 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="4" Text="4 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="5" Text="5 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="6" Text="6 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="7" Text="7 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="8" Text="8 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="9" Text="9 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="10" Text="10 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="11" Text="11 AM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Row="12" Text="12 PM" FontSize="9" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0" />
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" Grid.Column="2" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto">
+                    <Grid Height="650" MinWidth="700" Background="{StaticResource SurfaceBrush}" RowDefinitions="50,50,50,50,50,50,50,50,50,50,50,50,50" ColumnDefinitions="*,*,*,*,*,*,*">
+                        <Border Grid.Column="0" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
+                        <Border Grid.Column="1" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
+                        <Border Grid.Column="2" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
+                        <Border Grid.Column="3" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
+                        <Border Grid.Column="4" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
+                        <Border Grid.Column="5" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
+                        <Border Grid.Column="6" Grid.RowSpan="13" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,0,1,0" />
+
+                        <Border Grid.Row="0" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="1" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="2" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="3" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="4" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="5" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="6" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="7" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="8" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="9" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="10" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="11" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+                        <Border Grid.Row="12" Grid.ColumnSpan="7" BorderBrush="{StaticResource GridBrush}" BorderThickness="0,1,0,0" />
+
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
     </Border>
-    
-    <!-- Hauptinhalt -->
-    <ContentControl Grid.Column="1" Grid.Row="1" Margin="20"/>
-</Grid>
 </UserControl>
